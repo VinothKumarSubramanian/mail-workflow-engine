@@ -1,0 +1,11 @@
+{
+  "name": "svkltdmail-workflow-engine-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix mail-workflow-engine run dev",
+    "build": "npm --prefix mail-workflow-engine run build",
+    "preview": "npm --prefix mail-workflow-engine run preview",
+    "lint": "npm --prefix mail-workflow-engine run lint",
+    "install:app": "npm --prefix mail-workflow-engine install"
+  }
+}

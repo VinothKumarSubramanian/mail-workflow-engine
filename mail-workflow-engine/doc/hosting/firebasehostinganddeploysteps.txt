@@ -1,0 +1,85 @@
+C:\ProjectWorkSpace\svkltdmail-workflow-engine>cd mail-workflow-engine
+
+C:\ProjectWorkSpace\svkltdmail-workflow-engine\mail-workflow-engine>firebase init hosting
+
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\ProjectWorkSpace\svkltdmail-workflow-engine\mail-workflow-engine
+
+Before we get started, keep in mind:
+
+  * You are currently outside your home directory
+
+√ Are you ready to proceed? Yes
+
+=== Project Setup
+
+First, let's associate this project directory with a Firebase project.
+You can create multiple project aliases by running firebase use --add,
+
+i  Using project svkltdint-ai-mail-workflow (svkltdint-ai-mail-workflow) .
+
+=== Hosting Setup
+√ What do you want to use as your public directory? dist
+√ Configure as a single-page app (rewrite all urls to /index.html)? Yes
+√ Set up automatic builds and deploys with GitHub? No
+√ File dist\index.html already exists. Overwrite? No
+i  Skipping write of dist\index.html
+? What do you want to use as your public directory? (public)
+=== Agent Skills Setup
+If you are using an AI coding agent, Firebase Agent Skills make it an expert at Firebase.
+√ Would you like to install agent skills for Firebase? Yes
+i  Installing Agent skills in the background...
++  Agent skills installation started
+
++  Wrote configuration info to firebase.json
++  Wrote project information to .firebaserc
+
++  Firebase initialization complete!
+(node:10800) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+    at normalizeSpawnArguments (node:child_process:644:15)
+    at spawn (node:child_process:789:13)
+    at installAgentSkills (C:\Users\vinot\AppData\Roaming\nvm\v25.2.1\node_modules\firebase-tools\lib\agentSkills.js:38:53)
+    at Object.actuate (C:\Users\vinot\AppData\Roaming\nvm\v25.2.1\node_modules\firebase-tools\lib\init\features\agentSkills.js:25:47)
+    at init (C:\Users\vinot\AppData\Roaming\nvm\v25.2.1\node_modules\firebase-tools\lib\init\index.js:105:25)
+    at async Command.initAction [as actionFn] (C:\Users\vinot\AppData\Roaming\nvm\v25.2.1\node_modules\firebase-tools\lib\commands\init.js:232:5)
+
+C:\ProjectWorkSpace\svkltdmail-workflow-engine\mail-workflow-engine>npm run build
+
+> mail-workflow-engine@0.1.0 build
+> tsc -b && vite build
+
+vite v7.3.3 building client environment for production...
+✓ 73 modules transformed.
+dist/index.html                   0.41 kB │ gzip:  0.28 kB
+dist/assets/index-gQBB9I_i.css   12.76 kB │ gzip:  3.19 kB
+dist/assets/index-4IXKNdco.js   280.94 kB │ gzip: 89.55 kB
+✓ built in 2.23s
+
+C:\ProjectWorkSpace\svkltdmail-workflow-engine\mail-workflow-engine>firebase deploy
+
+=== Deploying to 'svkltdint-ai-mail-workflow'...
+
+i  deploying hosting
+i  hosting[svkltdint-ai-mail-workflow]: beginning deploy...
+i  hosting[svkltdint-ai-mail-workflow]: found 3 files in dist
++  hosting[svkltdint-ai-mail-workflow]: file upload complete
+i  hosting[svkltdint-ai-mail-workflow]: finalizing version...
++  hosting[svkltdint-ai-mail-workflow]: version finalized
+i  hosting[svkltdint-ai-mail-workflow]: releasing new version...
++  hosting[svkltdint-ai-mail-workflow]: release complete
+
++  Deploy complete!
+
+Project Console: https://console.firebase.google.com/project/svkltdint-ai-mail-workflow/overview
+Hosting URL: https://svkltdint-ai-mail-workflow.web.app
+
+C:\ProjectWorkSpace\svkltdmail-workflow-engine\mail-workflow-engine>

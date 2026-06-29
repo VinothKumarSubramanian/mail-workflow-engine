@@ -1,0 +1,56 @@
+Your attached architecture clarification is correct and stronger than the earlier Outlook-only design. The key improvement is this:
+
+React = approval dashboard only
+Backend = processing, Graph/Gmail/IMAP calls, AI, retries, state
+Supabase = system of record
+
+The best target architecture is:
+
+Firebase React App
+  ↓
+Approval Dashboard only
+
+Backend Workflow Service
+  ↓
+Core workflow engine
+  ↓
+Email connector abstraction
+  ↓
+Outlook / Gmail / IMAP adapters
+  ↓
+Supabase system of record
+  ↓
+AI summary + classification + draft reply
+  ↓
+Human approval
+  ↓
+Provider sends draft/reply
+
+I agree with your file’s recommendation: build a Provider-Agnostic Email Automation Platform, not an Outlook-only automation. Your document correctly separates the design into a core workflow service, email connector layer, and provider-specific adapters.
+
+Recommended next implementation order:
+
+1. Keep current lead portal as-is.
+2. Add Supabase tables for email_messages, email_threads, ai_actions, approval_actions.
+3. Build backend workflow service.
+4. Implement Outlook connector first using Microsoft Graph.
+5. Define common internal models: Message, Thread, Draft, Attachment, ActionStatus.
+6. Add AI classification + summary + draft generation.
+7. Build React approval dashboard.
+8. Add approve/reject/edit flow.
+9. Later add Gmail connector.
+10. Later add IMAP/SMTP fallback.
+
+So your next build should not be “Microsoft Graph directly inside React.” It should be:
+
+React dashboard
+↓
+Your backend API
+↓
+Workflow engine
+↓
+Outlook connector
+↓
+Microsoft Graph
+
+This keeps the platform scalable for future clients using Outlook, Gmail, or other providers.

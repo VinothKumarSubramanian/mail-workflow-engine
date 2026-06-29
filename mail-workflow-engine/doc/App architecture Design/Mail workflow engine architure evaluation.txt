@@ -1,0 +1,92 @@
+Name as Mail Workflow Engine:
+
+Targeting achitecture
+
+Outlook mailbox
+↓
+Microsoft Graph API
+↓
+Email processing worker
+↓
+Supabase tables
+↓
+AI summary + classification + draft reply
+↓
+Approval dashboard
+↓
+You approve
+↓
+Microsoft Graph creates/sends reply
+
+Re-evaluate the architecture build backend service automation considering the following 
+below
+
+React app should only handle the approval dashboard and user actions. The background processing, Graph calls, AI analysis, retries, and state tracking should live in the backend service, with Supabase acting as the system of record.
+
+The right approach is to make the system provider-agnostic at the application layer and provider-specific at the integration layer. That means your core product should not “know” whether the mailbox is Outlook, Gmail, or another provider; it should talk to a common email interface, and each provider is handled by a connector behind that interface.
+
+Recommended design
+Build three layers:
+
+Core workflow service: classification, summarization, draft generation, approval state, audit logs.
+
+Email connector layer: Outlook connector, Gmail connector, generic IMAP/SMTP connector.
+
+Provider adapters: Microsoft Graph for Outlook/Microsoft 365, Gmail API for Gmail, and IMAP/SMTP for providers that only support standard mail protocols.
+
+This is the cleanest long-term design because your business logic stays stable while integrations can vary by client and provider. Gmail supports native API access as well as IMAP/SMTP with OAuth2, while Microsoft recommends Graph for Outlook mail access.
+
+Best handling strategy
+For future clients, choose one of these modes:
+
+Native connector when available: use Microsoft Graph for Outlook/Microsoft 365 and Gmail API for Gmail.
+
+Fallback generic connector: use IMAP/SMTP for standard providers that do not have a strong native API.
+
+Capability-based design: your app checks what the provider supports, then enables features like read, draft, send, labels, folders, or shared mailbox access accordingly.
+
+This is better than building one hardcoded Outlook-only service, because different providers expose different capabilities and authentication rules. For example, Microsoft Graph has Outlook-specific mail objects and features, while Gmail has its own scopes and API model.
+
+What to standardize
+Define a common internal model such as:
+
+Message.
+
+Thread.
+
+Folder.
+
+Draft.
+
+Sender identity.
+
+Attachment.
+
+Action status.
+
+Then every connector translates its provider data into this model and back again. That gives you one approval dashboard and one automation pipeline, even though the backend integrations differ.
+
+Practical architecture choice
+If you want to support many providers, the best answer is: common platform, provider-dependent connectors. Do not build separate products for each provider; instead, build one orchestration system with pluggable email adapters.
+
+A good mental model is:
+
+Your app = orchestration and intelligence.
+
+Connectors = provider-specific translation.
+
+Protocols/APIs = Microsoft Graph, Gmail API, IMAP/SMTP, OAuth2.
+
+Naming the pattern
+For documentation or architecture, you can call it:
+
+Email Provider Abstraction Layer.
+
+Pluggable Mail Connector Architecture.
+
+Provider-Agnostic Email Automation Platform.
+
+Unified Email Integration Service.
+
+The most accurate name is Provider-Agnostic Email Automation Platform because it clearly says the business logic is shared while the email providers are interchangeable. Would you like me to draw the exact module breakdown for this platform?
+

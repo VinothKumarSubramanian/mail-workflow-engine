@@ -1,0 +1,131 @@
+[debug] [2026-06-02T22:08:49.850Z] ----------------------------------------------------------------------
+[debug] [2026-06-02T22:08:49.853Z] Command:       C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\firebase-tools\lib\bin\firebase.js init hosting
+[debug] [2026-06-02T22:08:49.853Z] CLI Version:   15.18.0
+[debug] [2026-06-02T22:08:49.853Z] Platform:      win32
+[debug] [2026-06-02T22:08:49.853Z] Node Version:  v25.2.1
+[debug] [2026-06-02T22:08:49.853Z] Time:          Tue Jun 02 2026 23:08:49 GMT+0100 (British Summer Time)
+[debug] [2026-06-02T22:08:49.853Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-06-02T22:08:49.858Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\ProjectWorkSpace\svkltdmail-workflow-engine
+
+Before we get started, keep in mind:
+
+  * You are currently outside your home directory
+
+[debug] [2026-06-02T22:09:24.965Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-06-02T22:09:24.965Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[info] i  If you want to create a project in a Google Cloud organization or folder, please use "firebase projects:create" instead, and return to this command when you've created the project. 
+[debug] [2026-06-02T22:09:48.568Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-06-02T22:09:48.568Z] > authorizing via signed-in user (vinothkummar@svklimited.com)
+[debug] [2026-06-02T22:11:51.836Z] Checked if tokens are valid: false, expires at: 1779501394106
+[debug] [2026-06-02T22:11:51.836Z] Checked if tokens are valid: false, expires at: 1779501394106
+[debug] [2026-06-02T22:11:51.837Z] > refreshing access token with scopes: []
+[debug] [2026-06-02T22:11:51.838Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-06-02T22:11:51.838Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-06-02T22:11:51.974Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-06-02T22:11:51.974Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-06-02T22:11:52.004Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1/projects:checkProjectId [none]
+[debug] [2026-06-02T22:11:52.004Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"proposedId":"svkltdint-ai-mail-workflow"}
+[debug] [2026-06-02T22:11:52.342Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1/projects:checkProjectId 200
+[debug] [2026-06-02T22:11:52.343Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1/projects:checkProjectId {"projectIdStatus":"PROJECT_ID_AVAILABLE","suggestedProjectId":"svkltdint-ai-mail-workflow"}
+[debug] [2026-06-02T22:12:20.413Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:20.413Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:20.414Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2026-06-02T22:12:20.414Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"svkltdint-ai-mail-workflow","name":"svkltdint-ai-mail-workflow"}
+[debug] [2026-06-02T22:12:20.857Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 200
+[debug] [2026-06-02T22:12:20.857Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"name":"operations/create_project.global.6848872729319670617"}
+[debug] [2026-06-02T22:12:20.858Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:20.858Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:20.858Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.6848872729319670617 [none]
+[debug] [2026-06-02T22:12:21.473Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.6848872729319670617 200
+[debug] [2026-06-02T22:12:21.473Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.6848872729319670617 {"name":"operations/create_project.global.6848872729319670617"}
+[debug] [2026-06-02T22:12:21.987Z] [Project Creation Poller] Retrying task index 0
+[debug] [2026-06-02T22:12:21.988Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:21.988Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:21.988Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.6848872729319670617 [none]
+[debug] [2026-06-02T22:12:22.171Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.6848872729319670617 200
+[debug] [2026-06-02T22:12:22.172Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.6848872729319670617 {"name":"operations/create_project.global.6848872729319670617"}
+[debug] [2026-06-02T22:12:23.187Z] [Project Creation Poller] Retrying task index 0
+[debug] [2026-06-02T22:12:23.188Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:23.188Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:23.188Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.6848872729319670617 [none]
+[debug] [2026-06-02T22:12:23.349Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.6848872729319670617 200
+[debug] [2026-06-02T22:12:23.349Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.6848872729319670617 {"name":"operations/create_project.global.6848872729319670617","metadata":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.ProjectCreationStatus","gettable":true,"ready":true},"done":true,"response":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.Project","projectNumber":"268226186223","projectId":"svkltdint-ai-mail-workflow","lifecycleState":"ACTIVE","name":"svkltdint-ai-mail-workflow","createTime":"2026-06-02T22:12:20.799Z"}}
+[debug] [2026-06-02T22:12:23.353Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:23.353Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:23.353Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1beta1/projects/svkltdint-ai-mail-workflow:addFirebase [none]
+[debug] [2026-06-02T22:12:27.170Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1beta1/projects/svkltdint-ai-mail-workflow:addFirebase 200
+[debug] [2026-06-02T22:12:27.170Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/svkltdint-ai-mail-workflow:addFirebase {"name":"operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj"}
+[debug] [2026-06-02T22:12:27.170Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:27.170Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:27.170Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj [none]
+[debug] [2026-06-02T22:12:30.724Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj 200
+[debug] [2026-06-02T22:12:30.725Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj {"name":"operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj"}
+[debug] [2026-06-02T22:12:31.228Z] [Add Firebase Poller] Retrying task index 0
+[debug] [2026-06-02T22:12:31.229Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:31.229Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:31.229Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj [none]
+[debug] [2026-06-02T22:12:31.889Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj 200
+[debug] [2026-06-02T22:12:31.889Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj {"name":"operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj"}
+[debug] [2026-06-02T22:12:32.894Z] [Add Firebase Poller] Retrying task index 0
+[debug] [2026-06-02T22:12:32.895Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:32.895Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:32.896Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj [none]
+[debug] [2026-06-02T22:12:33.783Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj 200
+[debug] [2026-06-02T22:12:33.783Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj {"name":"operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj"}
+[debug] [2026-06-02T22:12:35.785Z] [Add Firebase Poller] Retrying task index 0
+[debug] [2026-06-02T22:12:35.785Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:35.785Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:35.786Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj [none]
+[debug] [2026-06-02T22:12:36.383Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj 200
+[debug] [2026-06-02T22:12:36.383Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj {"name":"operations/workflows/NjFkZmY1Y2UtZGRmYS00ZGFhLTk3MGEtYWIwMWU5OWM2OGRj","done":true,"response":{"@type":"type.googleapis.com/google.firebase.service.v1beta1.FirebaseProject","projectId":"svkltdint-ai-mail-workflow","projectNumber":"268226186223","displayName":"svkltdint-ai-mail-workflow","name":"projects/svkltdint-ai-mail-workflow","resources":{"hostingSite":"svkltdint-ai-mail-workflow"}}}
+[info] 
+[info] === Your Firebase project is ready! ===
+[info] 
+[info] Project information:
+[info]    - Project ID: svkltdint-ai-mail-workflow
+[info]    - Project Name: svkltdint-ai-mail-workflow
+[info] 
+[info] Firebase console is available at
+[info] https://console.firebase.google.com/project/svkltdint-ai-mail-workflow/overview
+[info] 
+=== Hosting Setup
+[debug] [2026-06-02T22:12:37.030Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:37.030Z] Checked if tokens are valid: true, expires at: 1780441910975
+[debug] [2026-06-02T22:12:37.030Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/svkltdint-ai-mail-workflow [none]
+[debug] [2026-06-02T22:12:37.787Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/svkltdint-ai-mail-workflow 200
+[debug] [2026-06-02T22:12:37.787Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/svkltdint-ai-mail-workflow {"projectId":"svkltdint-ai-mail-workflow","projectNumber":"268226186223","displayName":"svkltdint-ai-mail-workflow","name":"projects/svkltdint-ai-mail-workflow","resources":{"hostingSite":"svkltdint-ai-mail-workflow"},"state":"ACTIVE","etag":"1_9aac01b4-709d-4423-bb26-f5eeff578a63"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
+[debug] [2026-06-02T22:23:47.937Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (C:\Users\vinot\AppData\Roaming\nvm\v25.2.1\node_modules\firebase-tools\node_modules\@inquirer\core\dist\commonjs\lib\create-prompt.js:101:37)
+    at Interface.emit (node:events:508:28)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1327:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:284:20)
+    at ReadStream.emit (node:events:520:35)
+    at emitKeys (node:internal/readline/utils:371:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+    at ReadStream.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+[error] 
+[error] Error: An unexpected error has occurred.
